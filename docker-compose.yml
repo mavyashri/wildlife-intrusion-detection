@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    environment:
+      POSTGRES_DB: animal_alert
+      POSTGRES_USER: animal
+      POSTGRES_PASSWORD: animal
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U animal -d animal_alert"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    env_file: .env
+    ports: ["8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+      ml: { condition: service_started }
+  ml:
+    build: ./ml
+    ports: ["8000:8000"]
+    volumes:
+      - ./ml/models:/app/models:ro
+    environment:
+      MODEL_PATH: /app/models/animal_classifier.pt
+      LABELS_PATH: /app/models/labels.json
+volumes:
+  postgres_data:
+

@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: animal-alert-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: DB_SSL
+        value: "true"
+      - key: AUTH_MODE
+        value: supabase
+      - key: SUPABASE_JWT_AUDIENCE
+        value: authenticated
+      - key: SUPABASE_STORAGE_BUCKET
+        value: report-media
+      - key: AWS_REGION
+        value: ap-south-1
+      - key: SNS_SMS_TYPE
+        value: Transactional
+      - key: SNS_MAX_PRICE_USD
+        value: "0.05"
+      - key: SNS_ENABLED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: DEV_JWT_SECRET
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: SNS_SENDER_ID
+        sync: false
+      - key: SNS_INDIA_ENTITY_ID
+        sync: false
+      - key: SNS_INDIA_TEMPLATE_ID
+        sync: false
+

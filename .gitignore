@@ -1,0 +1,13 @@
+.env
+.DS_Store
+node_modules/
+coverage/
+dist/
+__pycache__/
+.pytest_cache/
+.venv/
+ml/models/*.pt
+ml/data/train/*/*
+ml/data/val/*/*
+uploads/
+!.gitkeep
